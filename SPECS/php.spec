@@ -69,7 +69,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: 5.4.45
-Release: 1.2%{?dist}
+Release: 1.4%{?dist}
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -173,6 +173,20 @@ Patch302: CVE-2020-26159.patch
 Patch303: php-5.4.45-CVE-2024-8927.patch
 # CVE-2026-109618, CVE-2026-109619 (php2shell) — backport of php-src 712e60f9ed
 Patch304: php-5.4.45-CVE-2026-109618-109619.patch
+Patch305: php-5.4.45-CVE-2026-126714.patch
+Patch306: php-5.4.45-CVE-2026-129496.patch
+Patch307: php-5.4.45-CVE-2026-129289.patch
+Patch308: php-5.4.45-CVE-2026-6722.patch
+Patch309: php-5.4.45-CVE-2026-9672.patch
+Patch310: php-5.4.45-CVE-2026-91765.patch
+Patch311: php-5.4.45-CVE-2016-7478.patch
+Patch312: php-5.4.45-CVE-2026-128064.patch
+Patch313: php-5.4.45-CVE-2026-128090.patch
+Patch314: php-5.4.45-CVE-2026-129291.patch
+Patch315: php-5.4.45-CVE-2026-129292-6735.patch
+Patch316: php-5.4.45-CVE-2026-129506.patch
+Patch317: php-5.4.45-CVE-2026-129538.patch
+Patch318: php-5.4.45-CVE-2026-15353.patch
 
 
 
@@ -728,6 +742,20 @@ support for using the enchant library to PHP.
 %patch302 -p1
 %patch303 -p1 -b .CVE-2024-8927
 %patch304 -p1 -b .CVE-2026-109618
+%patch305 -p1 -b .CVE-2026-126714
+%patch306 -p1 -b .CVE-2026-129496
+%patch307 -p1 -b .CVE-2026-129289
+%patch308 -p1 -b .CVE-2026-6722
+%patch309 -p1 -b .CVE-2026-9672
+%patch310 -p1 -b .CVE-2026-91765
+%patch311 -p1 -b .CVE-2016-7478
+%patch312 -p1 -b .CVE-2026-128064
+%patch313 -p1 -b .CVE-2026-128090
+%patch314 -p1 -b .CVE-2026-129291
+%patch315 -p1 -b .CVE-2026-129292
+%patch316 -p1 -b .CVE-2026-129506
+%patch317 -p1 -b .CVE-2026-129538
+%patch318 -p1 -b .CVE-2026-15353
 
 # Prevent %%doc confusion over LICENSE files
 cp Zend/LICENSE Zend/ZEND_LICENSE
@@ -1498,6 +1526,25 @@ fi
 
 
 %changelog
+* Mon Nov 30 2026 Jeff Uphoff <juphoff@ciq.com> - 5.4.45-1.4
+- Fix CVE-2026-6722: SOAP use-after-free via stale href reference map entry
+- Fix CVE-2026-9672: bundled libgd GIF LZW decoder uninitialized/OOB access
+- Fix CVE-2026-91765: unbounded recursion in SOAP XML parsing and decoding
+- Fix CVE-2016-7478: Exception::__toString() infinite loop on cyclic previous
+- Fix CVE-2026-128064: mixed-case HTTPS/FTPS URLs falling back to plaintext
+- Fix CVE-2026-128090: phar OpenSSL signature downgrade bypass
+- Fix CVE-2026-129291: PHP-FPM worker stdio pipe use-after-free/double close
+- Fix CVE-2026-129292: XSS in PHP-FPM status page (method, user, script)
+- Fix CVE-2026-6735: XSS in PHP-FPM status page (request URI, query string)
+- Fix CVE-2026-129506: SOAP use-after-free of DTD entity content
+- Fix CVE-2026-129538: php-cgi PATH_INFO pointer underflow
+- Fix CVE-2026-15353: SOAP out-of-bounds read on empty arraySize
+
+* Mon Nov 30 2026 Jeff Uphoff <juphoff@ciq.com> - 5.4.45-1.3
+- Fix CVE-2026-126714: always truncate session files before writing
+- Fix CVE-2026-129496: timezone cache use-after-free in error_log timestamps
+- Fix CVE-2026-129289: PHP-FPM request smuggling via unread request bodies
+
 * Thu Oct 22 2026 Jeff Uphoff <juphoff@ciq.com> - 5.4.45-1.2
 - Fix CVE-2026-109618 and CVE-2026-109619 (php2shell): memory corruption
   and use-after-free via fatal-error bailout and stale request state
